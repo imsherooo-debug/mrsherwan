@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="ku" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مستەر شێروان - Mr Sherwan</title>
+    
+    <style>
+        /* هێنانی فۆنتی کوردی مۆدێرن */
+        @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;500;700;900&display=swap');
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Vazirmatn', sans-serif;
+            color: #ffffff;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+            position: relative;
+            padding: 40px 20px;
+            
+            /* وێنەی باگراوندی تەکنەلۆجی کوالیتی بەرز */
+            background-image: url('https://img.magnific.com/free-photo/abstract-background-with-low-poly-design_1048-8478.jpg?t=st=1782403065~exp=1782406665~hmac=ba780cbc9610339b2587b3c52e460dfe958e92826ec96104ca8b83be3cde1909&w=1480');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+        }
+
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(11, 3, 26, 0.8);
+            z-index: 1;
+        }
+
+        /* ----------------------------------------- */
+        /* ☀️ ئاڵا جووڵاوەکان لە باگراوند ☀️ */
+        /* ----------------------------------------- */
+        .bg-flag {
+            position: fixed;
+            top: 15%;
+            width: 180px;
+            height: auto;
+            z-index: 1;
+            opacity: 0.25;
+            pointer-events: none;
+            filter: drop-shadow(0 0 20px rgba(168, 85, 247, 0.2));
+        }
+
+        .flag-right {
+            right: 5%;
+            animation: floatAnimationRight 6s ease-in-out infinite;
+        }
+
+        .flag-left {
+            left: 5%;
+            transform: scaleX(-1);
+            animation: floatAnimationLeft 6s ease-in-out infinite;
+        }
+
+        @keyframes floatAnimationRight {
+            0% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-25px) rotate(3deg); }
+            100% { transform: translateY(0px) rotate(0deg); }
+        }
+
+        @keyframes floatAnimationLeft {
+            0% { transform: scaleX(-1) translateY(0px) rotate(0deg); }
+            50% { transform: scaleX(-1) translateY(-25px) rotate(-3deg); }
+            100% { transform: scaleX(-1) translateY(0px) rotate(0deg); }
+        }
+
+        @media (max-width: 768px) {
+            .bg-flag { width: 100px; opacity: 0.15; top: 5%; }
+            .flag-left { display: none; }
+        }
+
+        /* ----------------------------------------- */
+        /* کارتی شوشەیی پرۆفیشناڵ (Glassmorphism) */
+        /* ----------------------------------------- */
+        .profile-card {
+            position: relative;
+            z-index: 2;
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 28px;
+            padding: 40px 30px;
+            width: 100%;
+            max-width: 430px;
+            text-align: center;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.6);
+            animation: cardFadeIn 1s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        @keyframes cardFadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* چوارچێوەی وێنەی پڕۆفایل */
+        .avatar-box {
+            position: relative;
+            width: 135px;
+            height: 135px;
+            margin: 0 auto 20px auto;
+            border-radius: 50%;
+            padding: 4px;
+            background: linear-gradient(135deg, #a855f7, #ec4899);
+            box-shadow: 0 0 25px rgba(168, 85, 247, 0.5);
+        }
+
+        .avatar-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 3px solid #0b031a;
+        }
+
+        .name-ku {
+            font-size: 2rem;
+            font-weight: 900;
+            margin-bottom: 2px;
+            background: linear-gradient(to left, #ffffff, #e9d5ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .name-en {
+            font-size: 1.05rem;
+            font-weight: 500;
+            color: #c084fc;
+            letter-spacing: 0.5px;
+            margin-bottom: 25px;
+        }
+
+        /* ----------------------------------------- */
+        /* ✨ ستایلی نوێی سترۆکی جووڵاو بۆ دوگمەکان ✨ */
+        /* ----------------------------------------- */
+        .links-wrapper {
+            display: flex;
+            flex-direction: column;
+            gap: 20px; /* کەمێک مەودای نێوانیان زیاتر کراوە بۆ جوانی سترۆکەکە */
+        }
+
+        /* چوارچێوەی دەرەوەی دوگمەکە کە ڕەنگەکەی تێدا دەسوڕێتەوە */
+        .btn-wrapper {
+            position: relative;
+            border-radius: 14px;
+            padding: 2px; /* ئەمە خەستی یان ئەستووری سترۆکەکەیە */
+            overflow: hidden;
+            display: block;
+            background: rgba(255, 255, 255, 0.05);
+            transition: transform 0.3s ease;
+        }
+
+        /* دروستکردنی هێڵە ڕەنگاوڕەنگەکە لە پشت دوگمەکە */
+        .btn-wrapper::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            /* ئەو ڕەنگانەی کە دەسوڕێنەوە (مۆر، پەمەیی، شین، زەرد) */
+            background: conic-gradient(#a855f7, #ec4899, #00f2fe, #eab308, #a855f7);
+            animation: rotateStroke 4s linear infinite;
+            border-radius: 50%;
+            opacity: 0.8;
+            transition: opacity 0.3s;
+        }
+
+        /* ئەنیمەیشنی سوڕانەوەی ڕەنگەکان بە دەوری دوگمەکەدا */
+        @keyframes rotateStroke {
+            100% { transform: rotate(360deg); }
+        }
+
+        /* دوگمەی ناوەوە کە دەقەکەی تێدایە */
+        .social-btn {
+            position: relative;
+            z-index: 2;
+            display: block;
+            background: #12072b; /* ڕەنگێکی تۆخی شیک بۆ ناوەوەی دوگمەکە تا سترۆکەکە جوان دەرکەوێت */
+            color: #ffffff;
+            padding: 14px;
+            text-decoration: none;
+            border-radius: 12px; /* کەمێک بچووکتر لە چوارچێوەکە بۆ ئەوەی ڕێک بێت */
+            font-weight: 700;
+            font-size: 1rem;
+            transition: background 0.3s;
+        }
+
+        /* کاتێک ماوس دەبرێتە سەر دوگمەکان */
+        .btn-wrapper:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 25px rgba(168, 85, 247, 0.4);
+        }
+
+        /* گۆڕینی ڕەنگی ناوەوەی دوگمەکە لەسەر هۆڤەر بەپێی جۆری ئەکاونتەکە */
+        .instagram:hover .social-btn { background: linear-gradient(45deg, rgba(244,114,182,0.9), rgba(168,85,247,0.9)); }
+        .snapchat:hover .social-btn { background: #fffc00; color: #000000; }
+        .facebook:hover .social-btn { background: #1877f2; }
+        .tiktok:hover .social-btn { background: #000000; }
+        .telegram:hover .social-btn { background: #0088cc; }
+        .whatsapp:hover .social-btn { background: #25d366; }
+
+        /* 🎵 ستایلی دوگمەی کۆنتڕۆڵی مۆسیقا 🎵 */
+        .music-control {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            z-index: 10;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: white;
+            padding: 12px;
+            border-radius: 50%;
+            cursor: pointer;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+            transition: 0.3s;
+        }
+        .music-control:hover {
+            background: #a855f7;
+            transform: scale(1.1);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ☀️ ئاڵا جووڵاوەکان لە باگراونددا (ناوی فایلەکە کورت کراوەتەوە) ☀️ -->
+    <img src="c:\Users\SHERWAN\Downloads\kurdish_flag_clipart_png_by_farhadguli_dcdz2lc-fullview.png" class="bg-flag flag-right" alt="Kurdistan Flag">
+    <img src="c:\Users\SHERWAN\Downloads\kurdish_flag_clipart_png_by_farhadguli_dcdz2lc-fullview.png" class="bg-flag flag-left" alt="Kurdistan Flag">
+
+    <!-- فایلی مۆسیقا لە پشتخاندام -->
+    <audio id="bgMusic" loop>
+        <source src="IMG_2718.MP4" type="audio/mp4">
+    </audio>
+
+    <!-- دوگمەی کۆنتڕۆڵی مۆسیقا لە خوارەوە لای چەپ -->
+    <div class="music-control" id="musicBtn" onclick="toggleMusic()">
+        🔇
+    </div>
+
+    <!-- کارتی پڕۆفایل و بەستەرەکان -->
+    <div class="profile-card">
+        
+        <!-- وێنەی پڕۆفایلەکەت -->
+        <div class="avatar-box">
+            <img src="d:\mrsherwan\profile.jpg" alt="مستەر شێروان">
+        </div>
+
+        <!-- ناو بە زمانی کوردی و ئینگلیزی -->
+        <h1 class="name-ku">مستەر شێروان</h1>
+        <h2 class="name-en">@mrsherwan</h2>
+
+        <!-- دوگمەکان بە سترۆکی ڕەنگاوڕەنگی جووڵاوەوە -->
+        <div class="links-wrapper">
+            
+            <div class="btn-wrapper instagram">
+                <a href="https://www.instagram.com/mrsherwan?igsh=aHZlbWkwbno5d2d3&utm_source=qr" target="_blank" class="social-btn">
+                    ئینستاگرام | Instagram
+                </a>
+            </div>
+
+            <div class="btn-wrapper snapchat">
+                <a href="https://snapchat.com/t/B27YXFwA" target="_blank" class="social-btn">
+                    سناپچات | Snapchat
+                </a>
+            </div>
+
+            <div class="btn-wrapper facebook">
+                <a href="https://www.facebook.com/share/1CdoM3gP2c/?mibextid=wwXIfr" target="_blank" class="social-btn">
+                    فەیسبووک | Facebook
+                </a>
+            </div>
+
+            <div class="btn-wrapper tiktok">
+                <a href="https://www.tiktok.com/@mrsherwan?_r=1&_t=ZS-97VdwAXxQds" target="_blank" class="social-btn">
+                    تیکتۆک | TikTok
+                </a>
+            </div>
+
+            <div class="btn-wrapper telegram">
+                <a href="https://t.me/mrsherwan1" target="_blank" class="social-btn">
+                    تێلێگرام | Telegram
+                </a>
+            </div>
+
+            <div class="btn-wrapper whatsapp">
+                <a href="https://wa.me/9647511320662" target="_blank" class="social-btn">
+                    واتسئەپ | WhatsApp
+                </a>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- 📜 کۆدی جاڤاسکریت بۆ لێدانی مۆسیقاکە 📜 -->
+    <script>
+        const music = document.getElementById("bgMusic");
+        const btn = document.getElementById("musicBtn");
+
+        document.body.addEventListener('click', function() {
+            if (music.paused) {
+                music.play().then(() => {
+                    btn.innerHTML = "🔊";
+                }).catch(err => console.log("برۆوسەرەکە ڕێگری لێکرد"));
+            }
+        }, { once: true });
+
+        function toggleMusic() {
+            if (music.paused) {
+                music.play();
+                btn.innerHTML = "🔊";
+            } else {
+                music.pause();
+                btn.innerHTML = "🔇";
+            }
+        }
+    </script>
+
+</body>
+</html>
